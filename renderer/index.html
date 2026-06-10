@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>伊蕾娜</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div id="pet-wrapper">
+    <div id="bubble">
+      <span id="bubble-text"></span>
+    </div>
+    <div id="chat-box" class="chat-hidden">
+      <input type="text" id="chat-input" placeholder="和伊蕾娜说点什么…" maxlength="200">
+      <button id="chat-send">→</button>
+    </div>
+    <div id="pet-container">
+      <canvas id="display-canvas" width="256" height="256"></canvas>
+    </div>
+  </div>
+  <script src="pet.js"></script>
+</body>
+</html>

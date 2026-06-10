@@ -1,0 +1,111 @@
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html, body { width: 100%; height: 100%; background: transparent; overflow: hidden; user-select: none; }
+
+#pet-wrapper {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  align-items: center;
+}
+
+/* ===== 对话气泡 ===== */
+#bubble {
+  position: relative;
+  background: rgba(255, 255, 255, 0.93);
+  border: 2px solid #c0a0d0;
+  border-radius: 12px;
+  padding: 6px 14px;
+  max-width: 220px;
+  text-align: center;
+  font-size: 13px;
+  color: #4a3a5a;
+  font-family: 'Microsoft YaHei', 'PingFang SC', sans-serif;
+  white-space: nowrap;
+  pointer-events: none;
+  opacity: 0;
+  margin-bottom: 6px;
+  transition: opacity 0.3s;
+  word-break: break-word;
+}
+
+#bubble::after {
+  content: '';
+  position: absolute;
+  bottom: -8px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 0;
+  height: 0;
+  border-left: 8px solid transparent;
+  border-right: 8px solid transparent;
+  border-top: 8px solid rgba(255, 255, 255, 0.93);
+}
+
+#bubble.show { opacity: 1; }
+
+/* ===== 聊天输入框 ===== */
+#chat-box {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  background: rgba(255, 255, 255, 0.93);
+  border: 2px solid #c0a0d0;
+  border-radius: 16px;
+  padding: 4px 8px;
+  margin-bottom: 6px;
+  opacity: 0;
+  transform: translateY(10px);
+  transition: opacity 0.3s, transform 0.3s;
+  pointer-events: none;
+}
+
+#chat-box.chat-show {
+  opacity: 1;
+  transform: translateY(0);
+  pointer-events: auto;
+}
+
+#chat-input {
+  border: none;
+  outline: none;
+  background: transparent;
+  font-size: 13px;
+  font-family: 'Microsoft YaHei', 'PingFang SC', sans-serif;
+  color: #4a3a5a;
+  width: 150px;
+  padding: 2px 4px;
+}
+
+#chat-input::placeholder { color: #b0a0c0; }
+
+#chat-send {
+  border: none;
+  background: #c0a0d0;
+  color: white;
+  width: 24px;
+  height: 24px;
+  border-radius: 12px;
+  font-size: 14px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+#chat-send:hover { background: #b090c0; }
+#chat-send:disabled { background: #d0c0d8; cursor: default; }
+
+/* ===== 角色容器 ===== */
+#pet-container {
+  cursor: grab;
+  flex-shrink: 0;
+}
+#pet-container:active { cursor: grabbing; }
+#display-canvas {
+  display: block;
+  -webkit-user-drag: none;
+}
